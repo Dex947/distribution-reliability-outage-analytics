@@ -1,0 +1,105 @@
+# Configuration for Distribution Reliability & Outage Cost Analytics
+
+project:
+  name: "Distribution Reliability & Outage Cost Analytics"
+  timezone: "UTC"  # Default timezone; override based on data source
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "outputs/project.log"
+
+data:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+
+  # Data sources to fetch
+  sources:
+    eia_861:
+      enabled: true
+      url: "https://www.eia.gov/electricity/data/eia861/"
+      description: "U.S. EIA Form 861 reliability data"
+
+    # Add additional sources as needed
+    # ofgem:
+    #   enabled: false
+    #   url: "https://www.ofgem.gov.uk/data-portal"
+
+  # Schema validation
+  expected_columns:
+    - event_id
+    - start_time
+    - end_time
+    - customers_affected
+    - location_id
+    - feeder_id
+    - substation_id
+
+kpi:
+  # IEEE 1366 Standard parameters
+  momentary_threshold_minutes: 5  # Events < 5 min are momentary
+  sustained_threshold_minutes: 5  # Events >= 5 min are sustained
+
+  # Customer base (can be overridden per feeder/region)
+  default_customer_base: 10000
+
+  # CENS parameters
+  voll:  # Value of Lost Load ($/kWh)
+    default: 10.0
+    residential: 3.5
+    commercial: 25.0
+    industrial: 50.0
+    sensitivity_range: [1.0, 5.0, 10.0, 25.0, 50.0, 100.0]
+
+  # Average load per customer (kW) for CENS estimation
+  avg_load_per_customer:
+    residential: 1.5
+    commercial: 10.0
+    industrial: 100.0
+
+weather:
+  # Weather data sources
+  noaa:
+    enabled: true
+    variables: ["precipitation", "wind_speed", "gust_speed", "temperature"]
+
+  # Correlation parameters
+  lag_days: [0, 1, 2]  # Check correlations with 0-2 day lags
+  severe_weather_thresholds:
+    precipitation_mm: 25.0
+    wind_speed_ms: 15.0
+    gust_speed_ms: 20.0
+
+analysis:
+  # Aggregation periods
+  temporal_groupings: ["monthly", "seasonal", "annual"]
+
+  # Seasonality definitions
+  seasons:
+    winter: [12, 1, 2]
+    spring: [3, 4, 5]
+    summer: [6, 7, 8]
+    fall: [9, 10, 11]
+
+  # Time of day buckets (hours)
+  time_of_day:
+    night: [0, 6]
+    morning: [6, 12]
+    afternoon: [12, 18]
+    evening: [18, 24]
+
+  # Outlier detection
+  outlier_method: "iqr"  # iqr, zscore, isolation_forest
+  outlier_threshold: 3.0  # For z-score or IQR multiplier
+
+visualization:
+  style: "seaborn-v0_8-darkgrid"
+  figure_dpi: 300
+  figure_size: [12, 8]
+  color_palette: "Set2"
+
+reporting:
+  output_format: ["markdown", "html"]
+  include_interactive_plots: true
+  sensitivity_analysis: true

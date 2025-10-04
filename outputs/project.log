@@ -1,0 +1,407 @@
+2025-10-04 09:40:25,025 - root - INFO - ================================================================================
+2025-10-04 09:40:25,026 - root - INFO - Starting Distribution Reliability & Outage Cost Analytics Pipeline
+2025-10-04 09:40:25,026 - root - INFO - ================================================================================
+2025-10-04 09:40:25,026 - root - INFO - 
+================================================================================
+2025-10-04 09:40:25,026 - root - INFO - STEP 1: Loading EIA 861 Reliability Data
+2025-10-04 09:40:25,026 - root - INFO - ================================================================================
+2025-10-04 09:40:25,026 - root - INFO - Loading from: data/raw/Reliability_2022.xlsx
+2025-10-04 09:40:25,026 - src.ingestion.eia861_loader - INFO - Loading EIA 861 reliability data from data\raw\Reliability_2022.xlsx
+2025-10-04 09:40:25,457 - src.ingestion.eia861_loader - INFO - Loaded 962 utility records
+2025-10-04 09:40:25,457 - src.ingestion.eia861_loader - INFO - Columns: ['Utility Characteristics', 'Utility Characteristics', 'Utility Characteristics', 'Utility Characteristics', 'Utility Characteristics', 'IEEE Standard_All Events (With Major Event Days)', 'IEEE Standard_All Events (With Major Event Days).1', 'IEEE Standard_All Events (With Major Event Days).2', 'IEEE Standard_Without Major Event Days', 'IEEE Standard_Without Major Event Days.1']...
+2025-10-04 09:40:25,457 - root - INFO - Loaded 962 utility records
+2025-10-04 09:40:25,457 - src.ingestion.eia861_loader - INFO - Parsing EIA 861 reliability data to standard format
+2025-10-04 09:40:25,462 - src.ingestion.eia861_loader - INFO - Standardized 962 utility records
+2025-10-04 09:40:25,462 - root - INFO - Parsed 962 utilities with reliability data
+2025-10-04 09:40:25,462 - src.utils.io_helpers - INFO - Writing parquet file: data\interim\eia861_utility_stats.parquet (962 rows)
+2025-10-04 09:40:25,527 - root - INFO - Saved utility statistics to data/interim/eia861_utility_stats.parquet
+2025-10-04 09:40:25,527 - root - INFO - 
+================================================================================
+2025-10-04 09:40:25,527 - root - INFO - STEP 2: Creating Synthetic Outage Events from EIA Statistics
+2025-10-04 09:40:25,527 - root - INFO - ================================================================================
+2025-10-04 09:40:25,527 - src.ingestion.eia861_loader - INFO - Creating synthetic events from EIA utility statistics
+2025-10-04 09:40:25,529 - root - ERROR - Pipeline failed with error: 'start_time'
+Traceback (most recent call last):
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 324, in <module>
+    main()
+    ~~~~^^
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 73, in main
+    events_raw = create_synthetic_events_from_eia(
+        utility_stats.head(50),  # Use first 50 utilities for faster processing
+        n_events_per_utility=20,
+    )
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\src\ingestion\eia861_loader.py", line 184, in create_synthetic_events_from_eia
+    events_df['start_time'] = pd.to_datetime(events_df['start_time']).dt.tz_localize('UTC')
+                                             ~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\core\frame.py", line 4107, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\core\indexes\range.py", line 417, in get_loc
+    raise KeyError(key)
+KeyError: 'start_time'
+2025-10-04 09:41:53,365 - root - INFO - ================================================================================
+2025-10-04 09:41:53,365 - root - INFO - Starting Distribution Reliability & Outage Cost Analytics Pipeline
+2025-10-04 09:41:53,365 - root - INFO - ================================================================================
+2025-10-04 09:41:53,365 - root - INFO - 
+================================================================================
+2025-10-04 09:41:53,365 - root - INFO - STEP 1: Loading EIA 861 Reliability Data
+2025-10-04 09:41:53,365 - root - INFO - ================================================================================
+2025-10-04 09:41:53,365 - root - INFO - Loading from: data/raw/Reliability_2022.xlsx
+2025-10-04 09:41:53,365 - src.ingestion.eia861_loader - INFO - Loading EIA 861 reliability data from data\raw\Reliability_2022.xlsx
+2025-10-04 09:41:53,789 - src.ingestion.eia861_loader - INFO - Loaded 961 utility records
+2025-10-04 09:41:53,790 - src.ingestion.eia861_loader - INFO - Columns: ['Data Year', 'Utility Number', 'Utility Name', 'State', 'Ownership', 'SAIDI (minutes per year)', 'SAIFI (times per year)', 'CAIDI (minutes per interruption)', 'SAIDI (minutes per year)', 'SAIFI (times per year)']...
+2025-10-04 09:41:53,790 - root - INFO - Loaded 961 utility records
+2025-10-04 09:41:53,790 - src.ingestion.eia861_loader - INFO - Parsing EIA 861 reliability data to standard format
+2025-10-04 09:41:53,795 - root - ERROR - Pipeline failed with error: arg must be a list, tuple, 1-d array, or Series
+Traceback (most recent call last):
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 324, in <module>
+    main()
+    ~~~~^^
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 58, in main
+    utility_stats = parse_eia861_reliability_to_standard(raw_eia)
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\src\ingestion\eia861_loader.py", line 121, in parse_eia861_reliability_to_standard
+    standardized[col] = pd.to_numeric(standardized[col], errors='coerce')
+                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\core\tools\numeric.py", line 209, in to_numeric
+    raise TypeError("arg must be a list, tuple, 1-d array, or Series")
+TypeError: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,544 - root - INFO - ================================================================================
+2025-10-04 09:42:14,544 - root - INFO - Starting Distribution Reliability & Outage Cost Analytics Pipeline
+2025-10-04 09:42:14,545 - root - INFO - ================================================================================
+2025-10-04 09:42:14,545 - root - INFO - 
+================================================================================
+2025-10-04 09:42:14,545 - root - INFO - STEP 1: Loading EIA 861 Reliability Data
+2025-10-04 09:42:14,545 - root - INFO - ================================================================================
+2025-10-04 09:42:14,545 - root - INFO - Loading from: data/raw/Reliability_2022.xlsx
+2025-10-04 09:42:14,545 - src.ingestion.eia861_loader - INFO - Loading EIA 861 reliability data from data\raw\Reliability_2022.xlsx
+2025-10-04 09:42:14,981 - src.ingestion.eia861_loader - INFO - Loaded 961 utility records
+2025-10-04 09:42:14,982 - src.ingestion.eia861_loader - INFO - Columns: ['Data Year', 'Utility Number', 'Utility Name', 'State', 'Ownership', 'SAIDI (minutes per year)', 'SAIFI (times per year)', 'CAIDI (minutes per interruption)', 'SAIDI (minutes per year)', 'SAIFI (times per year)']...
+2025-10-04 09:42:14,982 - root - INFO - Loaded 961 utility records
+2025-10-04 09:42:14,982 - src.ingestion.eia861_loader - INFO - Parsing EIA 861 reliability data to standard format
+2025-10-04 09:42:14,984 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,984 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,984 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,985 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,985 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,985 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,986 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,986 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,986 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,987 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,987 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,987 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,987 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,988 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,988 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:42:14,990 - src.ingestion.eia861_loader - INFO - Standardized 960 utility records
+2025-10-04 09:42:14,990 - src.ingestion.eia861_loader - INFO - Columns: ['year', 'utility_id', 'utility_name', 'state', 'caidi_without_med', 'caidi_without_med', 'caidi_without_med', 'caidi', 'caidi', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med']
+2025-10-04 09:42:14,990 - root - INFO - Parsed 960 utilities with reliability data
+2025-10-04 09:42:14,990 - src.utils.io_helpers - INFO - Writing parquet file: data\interim\eia861_utility_stats.parquet (960 rows)
+2025-10-04 09:42:15,008 - root - ERROR - Pipeline failed with error: Duplicate column names found: ['year', 'utility_id', 'utility_name', 'state', 'caidi_without_med', 'caidi_without_med', 'caidi_without_med', 'caidi', 'caidi', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med']
+Traceback (most recent call last):
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 324, in <module>
+    main()
+    ~~~~^^
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 62, in main
+    write_data(utility_stats, "data/interim/eia861_utility_stats.parquet")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\src\utils\io_helpers.py", line 82, in write_data
+    df.to_parquet(file_path, index=False, **kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\core\frame.py", line 3118, in to_parquet
+    return to_parquet(
+        self,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\io\parquet.py", line 482, in to_parquet
+    impl.write(
+    ~~~~~~~~~~^
+        df,
+        ^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\io\parquet.py", line 191, in write
+    table = self.api.Table.from_pandas(df, **from_pandas_kwargs)
+  File "pyarrow\\table.pxi", line 4795, in pyarrow.lib.Table.from_pandas
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pyarrow\pandas_compat.py", line 594, in dataframe_to_arrays
+    convert_fields) = _get_columns_to_convert(df, schema, preserve_index,
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                              columns)
+                                              ^^^^^^^^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pyarrow\pandas_compat.py", line 374, in _get_columns_to_convert
+    raise ValueError(
+        f'Duplicate column names found: {list(df.columns)}'
+    )
+ValueError: Duplicate column names found: ['year', 'utility_id', 'utility_name', 'state', 'caidi_without_med', 'caidi_without_med', 'caidi_without_med', 'caidi', 'caidi', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med']
+2025-10-04 09:47:07,202 - root - INFO - ================================================================================
+2025-10-04 09:47:07,202 - root - INFO - Starting Distribution Reliability & Outage Cost Analytics Pipeline
+2025-10-04 09:47:07,202 - root - INFO - ================================================================================
+2025-10-04 09:47:07,202 - root - INFO - 
+================================================================================
+2025-10-04 09:47:07,202 - root - INFO - STEP 1: Loading EIA 861 Reliability Data
+2025-10-04 09:47:07,202 - root - INFO - ================================================================================
+2025-10-04 09:47:07,202 - root - INFO - Loading from: data/raw/Reliability_2022.xlsx
+2025-10-04 09:47:07,202 - src.ingestion.eia861_loader - INFO - Loading EIA 861 reliability data from data\raw\Reliability_2022.xlsx
+2025-10-04 09:47:07,630 - src.ingestion.eia861_loader - INFO - Loaded 961 utility records
+2025-10-04 09:47:07,631 - src.ingestion.eia861_loader - INFO - Columns: ['Data Year', 'Utility Number', 'Utility Name', 'State', 'Ownership', 'SAIDI (minutes per year)', 'SAIFI (times per year)', 'CAIDI (minutes per interruption)', 'SAIDI (minutes per year)', 'SAIFI (times per year)']...
+2025-10-04 09:47:07,631 - root - INFO - Loaded 961 utility records
+2025-10-04 09:47:07,631 - src.ingestion.eia861_loader - INFO - Parsing EIA 861 reliability data to standard format
+2025-10-04 09:47:07,632 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,633 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,633 - src.ingestion.eia861_loader - WARNING - Could not convert column caidi to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,633 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,634 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,634 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,634 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,635 - src.ingestion.eia861_loader - WARNING - Could not convert column saidi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,635 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,635 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,636 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,636 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,636 - src.ingestion.eia861_loader - WARNING - Could not convert column saifi_without_med to numeric: arg must be a list, tuple, 1-d array, or Series
+2025-10-04 09:47:07,638 - src.ingestion.eia861_loader - INFO - Standardized 960 utility records
+2025-10-04 09:47:07,638 - src.ingestion.eia861_loader - INFO - Columns: ['year', 'utility_id', 'utility_name', 'state', 'caidi', 'caidi', 'caidi', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med']
+2025-10-04 09:47:07,638 - root - INFO - Parsed 960 utilities with reliability data
+2025-10-04 09:47:07,638 - src.utils.io_helpers - INFO - Writing parquet file: data\interim\eia861_utility_stats.parquet (960 rows)
+2025-10-04 09:47:07,657 - root - ERROR - Pipeline failed with error: Duplicate column names found: ['year', 'utility_id', 'utility_name', 'state', 'caidi', 'caidi', 'caidi', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med']
+Traceback (most recent call last):
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 324, in <module>
+    main()
+    ~~~~^^
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\run_pipeline.py", line 62, in main
+    write_data(utility_stats, "data/interim/eia861_utility_stats.parquet")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\Distribution Reliability & Outage Cost Analytics\src\utils\io_helpers.py", line 82, in write_data
+    df.to_parquet(file_path, index=False, **kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\core\frame.py", line 3118, in to_parquet
+    return to_parquet(
+        self,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\io\parquet.py", line 482, in to_parquet
+    impl.write(
+    ~~~~~~~~~~^
+        df,
+        ^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pandas\io\parquet.py", line 191, in write
+    table = self.api.Table.from_pandas(df, **from_pandas_kwargs)
+  File "pyarrow\\table.pxi", line 4795, in pyarrow.lib.Table.from_pandas
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pyarrow\pandas_compat.py", line 594, in dataframe_to_arrays
+    convert_fields) = _get_columns_to_convert(df, schema, preserve_index,
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                              columns)
+                                              ^^^^^^^^
+  File "C:\Users\DELL\miniconda3\Lib\site-packages\pyarrow\pandas_compat.py", line 374, in _get_columns_to_convert
+    raise ValueError(
+        f'Duplicate column names found: {list(df.columns)}'
+    )
+ValueError: Duplicate column names found: ['year', 'utility_id', 'utility_name', 'state', 'caidi', 'caidi', 'caidi', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saidi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med', 'saifi_without_med']
+2025-10-04 09:47:42,395 - root - INFO - ================================================================================
+2025-10-04 09:47:42,395 - root - INFO - Starting Distribution Reliability & Outage Cost Analytics Pipeline
+2025-10-04 09:47:42,395 - root - INFO - ================================================================================
+2025-10-04 09:47:42,395 - root - INFO - 
+================================================================================
+2025-10-04 09:47:42,395 - root - INFO - STEP 1: Loading EIA 861 Reliability Data
+2025-10-04 09:47:42,395 - root - INFO - ================================================================================
+2025-10-04 09:47:42,395 - root - INFO - Loading from: data/raw/Reliability_2022.xlsx
+2025-10-04 09:47:42,395 - src.ingestion.eia861_loader - INFO - Loading EIA 861 reliability data from data\raw\Reliability_2022.xlsx
+2025-10-04 09:47:42,855 - src.ingestion.eia861_loader - INFO - Loaded 961 utility records
+2025-10-04 09:47:42,855 - src.ingestion.eia861_loader - INFO - Columns: ['Data Year', 'Utility Number', 'Utility Name', 'State', 'Ownership', 'SAIDI (minutes per year)', 'SAIFI (times per year)', 'CAIDI (minutes per interruption)', 'SAIDI (minutes per year)', 'SAIFI (times per year)']...
+2025-10-04 09:47:42,855 - root - INFO - Loaded 961 utility records
+2025-10-04 09:47:42,856 - src.ingestion.eia861_loader - INFO - Parsing EIA 861 reliability data to standard format
+2025-10-04 09:47:42,860 - src.ingestion.eia861_loader - INFO - Standardized 675 utility records
+2025-10-04 09:47:42,861 - src.ingestion.eia861_loader - INFO - Columns: ['year', 'utility_id', 'utility_name', 'state', 'caidi']
+2025-10-04 09:47:42,861 - root - INFO - Parsed 675 utilities with reliability data
+2025-10-04 09:47:42,861 - src.utils.io_helpers - INFO - Writing parquet file: data\interim\eia861_utility_stats.parquet (675 rows)
+2025-10-04 09:47:42,900 - root - INFO - Saved utility statistics to data/interim/eia861_utility_stats.parquet
+2025-10-04 09:47:42,900 - root - INFO - 
+================================================================================
+2025-10-04 09:47:42,900 - root - INFO - STEP 2: Creating Synthetic Outage Events from EIA Statistics
+2025-10-04 09:47:42,900 - root - INFO - ================================================================================
+2025-10-04 09:47:42,901 - src.ingestion.eia861_loader - INFO - Creating synthetic events from EIA utility statistics
+2025-10-04 09:47:42,904 - src.ingestion.eia861_loader - WARNING - No events created - all utilities missing SAIDI/SAIFI data
+2025-10-04 09:47:42,904 - src.ingestion.eia861_loader - INFO - Creating minimal dummy events for demonstration
+2025-10-04 09:47:42,928 - src.ingestion.eia861_loader - INFO - Created 100 synthetic events from 50 utilities
+2025-10-04 09:47:42,928 - root - INFO - Created 100 synthetic outage events
+2025-10-04 09:47:42,929 - src.utils.io_helpers - INFO - Writing parquet file: data\raw\outage_events_synthetic.parquet (100 rows)
+2025-10-04 09:47:42,940 - root - INFO - Saved raw events to data/raw/outage_events_synthetic.parquet
+2025-10-04 09:47:42,940 - root - INFO - 
+================================================================================
+2025-10-04 09:47:42,940 - root - INFO - STEP 3: Standardizing Outage Event Data
+2025-10-04 09:47:42,941 - root - INFO - ================================================================================
+2025-10-04 09:47:42,941 - src.standardize.schema - INFO - Starting standardization of 100 events
+2025-10-04 09:47:42,946 - src.standardize.schema - INFO - Standardization complete: 100 events
+2025-10-04 09:47:42,946 - root - INFO - Standardized 100 events
+2025-10-04 09:47:42,948 - root - INFO - Data shape: (100, 10)
+2025-10-04 09:47:42,949 - root - INFO - Memory usage: 0.04 MB
+2025-10-04 09:47:42,949 - src.utils.io_helpers - INFO - Writing parquet file: data\interim\events_standardized.parquet (100 rows)
+2025-10-04 09:47:42,952 - root - INFO - Saved standardized events to data/interim/events_standardized.parquet
+2025-10-04 09:47:42,952 - root - INFO - 
+================================================================================
+2025-10-04 09:47:42,952 - root - INFO - STEP 4: Generating Weather Data
+2025-10-04 09:47:42,952 - root - INFO - ================================================================================
+2025-10-04 09:47:42,952 - src.ingestion.noaa_loader - INFO - Generating weather data from 2022-01-01 to 2022-12-31
+2025-10-04 09:47:42,957 - src.ingestion.noaa_loader - INFO - Generated 365 days of weather data
+2025-10-04 09:47:42,957 - src.ingestion.noaa_loader - INFO - Severe precipitation days (>25mm): 18
+2025-10-04 09:47:42,957 - src.ingestion.noaa_loader - INFO - Severe wind days (>15 m/s): 10
+2025-10-04 09:47:42,957 - root - INFO - Generated 365 days of weather data
+2025-10-04 09:47:42,958 - src.utils.io_helpers - INFO - Writing parquet file: data\interim\weather_2022.parquet (365 rows)
+2025-10-04 09:47:42,960 - root - INFO - Saved weather data to data/interim/weather_2022.parquet
+2025-10-04 09:47:42,960 - root - INFO - 
+================================================================================
+2025-10-04 09:47:42,960 - root - INFO - STEP 5: Calculating Reliability KPIs (SAIDI, SAIFI, CAIDI)
+2025-10-04 09:47:42,960 - root - INFO - ================================================================================
+2025-10-04 09:47:42,961 - src.kpi.ieee1366 - INFO - Excluding momentary outages from KPI calculation
+2025-10-04 09:47:42,963 - src.kpi.ieee1366 - INFO - Calculated all KPIs for 1 groups
+2025-10-04 09:47:42,963 - root - INFO - System-wide SAIDI: 310.05 minutes/customer
+2025-10-04 09:47:42,963 - root - INFO - System-wide SAIFI: 4.3451 interruptions/customer
+2025-10-04 09:47:42,963 - root - INFO - System-wide CAIDI: 71.36 minutes/interruption
+2025-10-04 09:47:42,964 - src.kpi.ieee1366 - INFO - Excluding momentary outages from KPI calculation
+2025-10-04 09:47:42,973 - src.kpi.ieee1366 - INFO - Calculated all KPIs for 41 groups
+2025-10-04 09:47:42,973 - root - INFO - Calculated KPIs for 41 feeders
+2025-10-04 09:47:42,973 - src.utils.io_helpers - INFO - Writing parquet file: data\processed\kpi_by_feeder.parquet (41 rows)
+2025-10-04 09:47:42,975 - root - INFO - Saved feeder KPIs to data/processed/kpi_by_feeder.parquet
+2025-10-04 09:47:42,983 - src.kpi.ieee1366 - INFO - Excluding momentary outages from KPI calculation
+2025-10-04 09:47:42,991 - src.kpi.ieee1366 - INFO - Calculated all KPIs for 12 groups
+2025-10-04 09:47:42,991 - root - INFO - Calculated monthly KPIs for 12 periods
+2025-10-04 09:47:42,991 - src.utils.io_helpers - INFO - Writing parquet file: data\processed\kpi_monthly.parquet (12 rows)
+2025-10-04 09:47:42,994 - root - INFO - Saved monthly KPIs to data/processed/kpi_monthly.parquet
+2025-10-04 09:47:42,994 - root - INFO - 
+================================================================================
+2025-10-04 09:47:42,994 - root - INFO - STEP 6: Calculating Cost of Energy Not Supplied (CENS)
+2025-10-04 09:47:42,994 - root - INFO - ================================================================================
+2025-10-04 09:47:42,996 - src.kpi.cens - INFO - Calculated CENS: $58,120,079.13 (5,812,008 kWh @ $10.0/kWh)
+2025-10-04 09:47:42,996 - root - INFO - Total ENS: 5,812,008 kWh
+2025-10-04 09:47:42,996 - root - INFO - Total CENS (VOLL=$10/kWh): $58,120,079.13
+2025-10-04 09:47:43,000 - src.kpi.cens - INFO - Calculated CENS: $58,120,079.13 (5,812,008 kWh @ $10.0/kWh)
+2025-10-04 09:47:43,000 - src.utils.io_helpers - INFO - Writing parquet file: data\processed\cens_by_feeder.parquet (41 rows)
+2025-10-04 09:47:43,002 - root - INFO - Saved CENS by feeder to data/processed/cens_by_feeder.parquet
+2025-10-04 09:47:43,004 - src.kpi.cens - INFO - Calculated CENS: $5,812,007.91 (5,812,008 kWh @ $1.0/kWh)
+2025-10-04 09:47:43,007 - src.kpi.cens - INFO - Calculated CENS: $29,060,039.57 (5,812,008 kWh @ $5.0/kWh)
+2025-10-04 09:47:43,009 - src.kpi.cens - INFO - Calculated CENS: $58,120,079.13 (5,812,008 kWh @ $10.0/kWh)
+2025-10-04 09:47:43,011 - src.kpi.cens - INFO - Calculated CENS: $145,300,197.83 (5,812,008 kWh @ $25.0/kWh)
+2025-10-04 09:47:43,013 - src.kpi.cens - INFO - Calculated CENS: $290,600,395.66 (5,812,008 kWh @ $50.0/kWh)
+2025-10-04 09:47:43,016 - src.kpi.cens - INFO - Calculated CENS: $581,200,791.31 (5,812,008 kWh @ $100.0/kWh)
+2025-10-04 09:47:43,016 - src.kpi.cens - INFO - Completed sensitivity analysis for 6 VOLL values
+2025-10-04 09:47:43,016 - src.utils.io_helpers - INFO - Writing parquet file: data\processed\cens_sensitivity.parquet (6 rows)
+2025-10-04 09:47:43,018 - root - INFO - Saved CENS sensitivity analysis to data/processed/cens_sensitivity.parquet
+2025-10-04 09:47:43,019 - root - INFO - 
+================================================================================
+2025-10-04 09:47:43,019 - root - INFO - STEP 7: Analyzing Weather Correlations
+2025-10-04 09:47:43,019 - root - INFO - ================================================================================
+2025-10-04 09:47:43,023 - src.analysis.weather_correlation - INFO - Merged 100 events with weather data: 100 records
+2025-10-04 09:47:43,024 - root - INFO - Merged 100 event-weather records
+2025-10-04 09:47:43,038 - src.analysis.weather_correlation - INFO - Calculated 6 correlations
+2025-10-04 09:47:43,038 - root - INFO - Calculated 6 correlation coefficients
+2025-10-04 09:47:43,038 - root - INFO - 
+Significant correlations (p<0.05):
+2025-10-04 09:47:43,039 - src.utils.io_helpers - INFO - Writing parquet file: data\processed\weather_correlations.parquet (6 rows)
+2025-10-04 09:47:43,042 - root - INFO - Saved correlations to data/processed/weather_correlations.parquet
+2025-10-04 09:47:43,043 - root - INFO - 
+================================================================================
+2025-10-04 09:47:43,043 - root - INFO - STEP 8: Temporal Pattern Analysis
+2025-10-04 09:47:43,043 - root - INFO - ================================================================================
+2025-10-04 09:47:43,044 - src.analysis.temporal_analysis - INFO - Analyzed hourly patterns for event_count
+2025-10-04 09:47:43,046 - root - INFO - Peak hour: 4:00
+2025-10-04 09:47:43,048 - src.analysis.temporal_analysis - INFO - Analyzed seasonal patterns for event_count
+2025-10-04 09:47:43,048 - root - INFO - Events by season:
+2025-10-04 09:47:43,050 - root - INFO -   winter: 29
+2025-10-04 09:47:43,050 - root - INFO -   spring: 27
+2025-10-04 09:47:43,050 - root - INFO -   summer: 20
+2025-10-04 09:47:43,050 - root - INFO -   fall: 24
+2025-10-04 09:47:43,065 - src.analysis.temporal_analysis - INFO - Analyzed monthly trends: 12 periods
+2025-10-04 09:47:43,066 - src.utils.io_helpers - INFO - Writing parquet file: data\processed\monthly_trends.parquet (12 rows)
+2025-10-04 09:47:43,068 - root - INFO - Saved monthly trends to data/processed/monthly_trends.parquet
+2025-10-04 09:47:43,068 - root - INFO - 
+================================================================================
+2025-10-04 09:47:43,068 - root - INFO - STEP 9: Generating Visualizations
+2025-10-04 09:47:43,069 - root - INFO - ================================================================================
+2025-10-04 09:47:43,438 - src.visualization.plots - INFO - Saved figure to outputs\saidi_distribution.png
+2025-10-04 09:47:43,438 - root - INFO - Generated: outputs/saidi_distribution.png
+2025-10-04 09:47:43,758 - src.visualization.plots - INFO - Saved figure to outputs\saifi_distribution.png
+2025-10-04 09:47:43,759 - root - INFO - Generated: outputs/saifi_distribution.png
+2025-10-04 09:47:44,158 - src.visualization.plots - INFO - Saved figure to outputs\pareto_saidi.png
+2025-10-04 09:47:44,158 - root - INFO - Generated: outputs/pareto_saidi.png
+2025-10-04 09:47:44,418 - src.visualization.plots - INFO - Saved figure to outputs\weather_correlation.png
+2025-10-04 09:47:44,418 - root - INFO - Generated: outputs/weather_correlation.png
+2025-10-04 09:47:44,691 - src.visualization.plots - INFO - Saved figure to outputs\cens_sensitivity.png
+2025-10-04 09:47:44,691 - root - INFO - Generated: outputs/cens_sensitivity.png
+2025-10-04 09:47:45,192 - src.visualization.plots - INFO - Saved figure to outputs\monthly_trends.png
+2025-10-04 09:47:45,192 - root - INFO - Generated: outputs/monthly_trends.png
+2025-10-04 09:47:45,192 - root - INFO - 
+================================================================================
+2025-10-04 09:47:45,192 - root - INFO - PIPELINE COMPLETE - Summary
+2025-10-04 09:47:45,192 - root - INFO - ================================================================================
+2025-10-04 09:47:45,192 - root - INFO - 
+Data Processed:
+2025-10-04 09:47:45,192 - root - INFO -   Total events: 100
+2025-10-04 09:47:45,193 - root - INFO -   Total utilities: 675
+2025-10-04 09:47:45,193 - root - INFO -   Total feeders: 41
+2025-10-04 09:47:45,193 - root - INFO -   Date range: 2022-01-01 to 2022-12-31
+2025-10-04 09:47:45,193 - root - INFO - 
+Reliability Performance:
+2025-10-04 09:47:45,193 - root - INFO -   System SAIDI: 310.05 min/customer
+2025-10-04 09:47:45,193 - root - INFO -   System SAIFI: 4.3451 int/customer
+2025-10-04 09:47:45,193 - root - INFO -   System CAIDI: 71.36 min/int
+2025-10-04 09:47:45,193 - root - INFO - 
+Economic Impact:
+2025-10-04 09:47:45,193 - root - INFO -   Total ENS: 5,812,008 kWh
+2025-10-04 09:47:45,193 - root - INFO -   CENS (VOLL=$10/kWh): $58,120,079.13
+2025-10-04 09:47:45,193 - root - INFO - 
+Outputs Generated:
+2025-10-04 09:47:45,193 - root - INFO -   Processed data: 6 files in data/processed/
+2025-10-04 09:47:45,193 - root - INFO -   Visualizations: 6 figures in outputs/
+2025-10-04 09:47:45,193 - root - INFO -   Logs: outputs/project.log
+2025-10-04 09:47:45,193 - root - INFO - 
+================================================================================
+2025-10-04 09:47:45,193 - root - INFO - SUCCESS: Pipeline completed successfully!
+2025-10-04 09:47:45,193 - root - INFO - ================================================================================
+2025-10-04 13:39:20,360 - root - INFO - Generating advanced insights visualizations...
+2025-10-04 13:39:20,360 - src.utils.io_helpers - INFO - Reading parquet file: data\interim\events_standardized.parquet
+2025-10-04 13:39:20,450 - src.utils.io_helpers - INFO - Reading parquet file: data\processed\kpi_by_feeder.parquet
+2025-10-04 13:39:20,453 - src.utils.io_helpers - INFO - Reading parquet file: data\processed\cens_by_feeder.parquet
+2025-10-04 13:39:20,458 - root - INFO - 1. Creating reliability clustering visualization...
+2025-10-04 13:39:20,910 - src.analysis.advanced_insights - INFO - Clustering feeders into 3 reliability groups
+2025-10-04 13:39:23,274 - src.analysis.advanced_insights - INFO - Cluster distribution: {'Excellent': 36, 'Good': 4, 'Poor': 1}
+2025-10-04 13:39:23,724 - root - INFO - Saved: outputs/reliability_clustering.png
+2025-10-04 13:39:23,724 - root - INFO - 2. Creating anomaly detection visualization...
+2025-10-04 13:39:23,778 - src.analysis.advanced_insights - INFO - Detecting anomalous outage events
+2025-10-04 13:39:23,949 - src.analysis.advanced_insights - INFO - Detected 10 anomalous events (10.0%)
+2025-10-04 13:39:24,470 - root - INFO - Saved: outputs/anomaly_detection.png
+2025-10-04 13:39:24,471 - root - INFO - 3. Creating improvement potential visualization...
+2025-10-04 13:39:24,471 - src.analysis.advanced_insights - INFO - Calculating improvement potential vs 25th percentile
+2025-10-04 13:39:24,475 - src.analysis.advanced_insights - INFO - Top 10 feeders have avg improvement potential: 196.5%
+2025-10-04 13:39:24,829 - root - INFO - Saved: outputs/improvement_potential.png
+2025-10-04 13:39:24,829 - root - INFO - 4. Creating investment ROI visualization...
+2025-10-04 13:39:24,829 - src.analysis.advanced_insights - INFO - Calculating investment priorities
+2025-10-04 13:39:24,833 - src.analysis.advanced_insights - INFO - Top 10 investment opportunities avg ROI: 1610.6%
+2025-10-04 13:39:25,297 - root - INFO - Saved: outputs/investment_roi.png
+2025-10-04 13:39:25,298 - root - INFO - 5. Creating recurring problems visualization...
+2025-10-04 13:39:25,298 - src.analysis.advanced_insights - INFO - Identifying problem areas (>=3 events)
+2025-10-04 13:39:25,301 - src.analysis.advanced_insights - INFO - Identified 18 recurring problem feeders
+2025-10-04 13:39:25,713 - root - INFO - Saved: outputs/recurring_problems.png
+2025-10-04 13:39:25,713 - root - INFO - 
+================================================================================
+2025-10-04 13:39:25,713 - root - INFO - ADVANCED INSIGHTS VISUALIZATIONS COMPLETE
+2025-10-04 13:39:25,713 - root - INFO - ================================================================================
+2025-10-04 13:39:25,713 - root - INFO - Generated 5 new visualizations:
+2025-10-04 13:39:25,713 - root - INFO -   1. reliability_clustering.png - K-means clustering of feeders
+2025-10-04 13:39:25,713 - root - INFO -   2. anomaly_detection.png - Isolation Forest anomaly detection
+2025-10-04 13:39:25,713 - root - INFO -   3. improvement_potential.png - Gap analysis vs benchmark
+2025-10-04 13:39:25,713 - root - INFO -   4. investment_roi.png - ROI and payback period analysis
+2025-10-04 13:39:25,713 - root - INFO -   5. recurring_problems.png - Feeders with frequent outages
+2025-10-04 13:39:25,713 - root - INFO - ================================================================================
